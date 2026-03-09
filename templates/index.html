@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+    <div class="hero-overlay">
+        <span>EST. 2026</span>
+        <h1>YENİ MÖVSÜMÜ <br> <i>Bizimlə Qarşılayın</i></h1>
+    </div>
+</section>
+
+<div class="container">
+    <div class="section-title">
+        <h2>MÖVSÜMLƏR</h2>
+        <div class="underline"></div>
+    </div>
+
+    <div class="category-grid">
+        {% for cat in categories %}
+        <a href="{% url 'category_detail' cat.slug %}" class="cat-card {{ cat.slug }}">
+            <div class="cat-overlay"></div>
+            <div class="cat-content">
+                <p>{{ cat.posts.count }} PARÇA</p>
+                <h3>{{ cat.name }}</h3>
+                <span class="btn-explore">KƏŞF ET</span>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container" style="padding: 150px 8% 50px;">
+    <h2 style="font-family: 'Playfair Display', serif; margin-bottom: 30px;">
+        "{{ query }}" üçün axtarış nəticələri:
+    </h2>
+
+    <div class="fashion-grid">
+        {% for post in results %}
+            <div class="fashion-card">
+                <div class="card-img-box">
+                    <img src="{{ post.image.url }}" alt="">
+                </div>
+                <div class="card-text">
+                    <h3>{{ post.title }}</h3>
+                    <a href="{% url 'post_detail' post.id %}" class="btn-view">Məhsula Bax</a>
+                </div>
+            </div>
+        {% empty %}
+            <p>Təəssüf ki, heç bir məhsul tapılmadı.</p>
+        {% endfor %}
+    </div>
+    
+    <a href="javascript:history.back()" class="btn-back" style="margin-top: 50px;">
+        <i class="fas fa-arrow-left"></i> GERİ QAYIT
+    </a>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+<nav class="navbar" style="display: flex; align-items: center; padding: 15px 5%; background: #0a0112; border-bottom: 2px solid #bc13fe;">
+    
+    <div class="nav-left" style="display: flex; align-items: center; gap: 10px;">
+        <a href="/" style="color: white; font-family: 'Playfair Display', serif; font-size: 24px; text-decoration: none; font-weight: bold; text-transform: uppercase;">
+            VIOLET <span style="color: #bc13fe;">VIBE</span>
+        </a>
+        <span style="color: rgba(255,255,255,0.7); font-size: 14px; letter-spacing: 1px; border-left: 1px solid #bc13fe; padding-left: 10px; margin-left: 5px; white-space: nowrap;">
+            ABASOVA METANET
+        </span>
+    </div>
+
+    <div class="nav-center" style="display: flex; gap: 25px; align-items: center; margin-left: 50px; margin-right: auto;">
+        <a href="/" style="color: white; text-decoration: none; font-size: 15px; font-weight: 500;">Ana Səhifə</a>
+        <a href="{% url 'all_posts' %}" style="color: white; text-decoration: none; font-size: 15px; font-weight: 500;">Kolleksiya</a>
+        <a href="/admin/" style="color: #bc13fe; font-size: 18px;"><i class="fas fa-user-cog"></i></a>
+    </div>
+
+    <form action="{% url 'search' %}" method="GET" style="display: flex; align-items: center; background: rgba(255,255,255,0.1); padding: 5px 15px; border-radius: 50px; margin-right: 15px; border: 1px solid rgba(188, 19, 254, 0.3);">
+        <input type="text" name="q" placeholder="Axtar..." style="background: transparent; border: none; color: white; outline: none; font-size: 13px; width: 100px;">
+        <button type="submit" style="background: transparent; border: none; color: #bc13fe; cursor: pointer;">
+            <i class="fas fa-search"></i>
+        </button>
+    </form>
+
+    <div class="nav-socials" style="display: flex; gap: 20px;">
+        <a href="https://instagram.com/metanetabasova" target="_blank" style="color: white; font-size: 18px;"><i class="fab fa-instagram"></i></a>
+        <a href="#" target="_blank" style="color: white; font-size: 18px;"><i class="fab fa-tiktok"></i></a>
+        <a href="#" target="_blank" style="color: white; font-size: 18px;"><i class="fab fa-linkedin"></i></a>
+    </div>
+</nav>

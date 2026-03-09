@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="post-detail-container">
+    <div class="post-main-box">
+        <div class="post-img-side">
+            <img src="{{ post.image.url }}" alt="{{ post.title }}">
+        </div>
+
+        <div class="post-info-side">
+            <span class="detail-category">{{ post.category.name }}</span>
+            <h1 class="detail-title">{{ post.title }}</h1>
+            <div class="detail-line"></div>
+            
+            <p class="detail-desc">{{ post.description }}</p>
+            
+            <div class="detail-meta">
+                <span><i class="far fa-calendar-alt"></i> Əlavə edildi: {{ post.created_at|date:"d M Y" }}</span>
+            </div>
+
+            <a href="javascript:history.back()" class="btn-back">
+                <i class="fas fa-arrow-left"></i> GERİ QAYIT
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="category-header">
+    <div class="header-content">
+        <span class="pre-title">KOLLEKSİYA</span>
+        <h1>{{ category.name|upper }}</h1>
+        <div class="header-line"></div>
+    </div>
+</section>
+
+<div class="container" style="padding-top: 50px; padding-bottom: 100px;">
+    <div class="items-grid">
+        {% for post in posts %}
+        <div class="fashion-item">
+            <a href="{% url 'post_detail' post.pk %}">
+                <div class="item-img-wrapper">
+                    <img src="{{ post.image.url }}" alt="{{ post.title }}">
+                </div>
+            </a>
+            <div class="item-info">
+                <h3>{{ post.title }}</h3>
+                <a href="{% url 'post_detail' post.id %}" class="btn-view">Məhsula Bax</a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-state">
+            <p>Bu kateqoriyada hələ ki, məhsul yoxdur.</p>
+            <a href="/" class="back-link">Ana səhifəyə qayıt</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
